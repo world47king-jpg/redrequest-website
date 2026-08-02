@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RedRequest | Premium Minecraft Server</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#ff1a1a;--red-dark:#cc0000;--red-glow:#ff4444;--bg:#050508;--bg-card:rgba(15,15,20,0.9);--border:rgba(255,26,26,0.15);--text:#e0e0e0;--text-dim:#777}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--red);color:white}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red-dark);border-radius:4px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:15px 50px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(5,5,8,0.8);border-bottom:1px solid var(--border);transition:all .3s}
+nav.scrolled{padding:10px 50px;background:rgba(5,5,8,0.95)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;text-decoration:none;letter-spacing:3px}
+.nav-logo .r{color:var(--red)}.nav-logo .w{color:#fff}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--red);transition:width .3s}
+.nav-links a:hover{color:#fff}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--red);color:#fff!important;padding:10px 28px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;border:none;cursor:pointer;text-decoration:none;transition:all .3s;display:inline-block}
+.nav-cta:hover{background:var(--red-glow);box-shadow:0 0 30px rgba(255,26,26,0.5)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+.hamburger span{width:25px;height:2px;background:#fff;transition:all .3s}
+
+section{padding:100px 50px;position:relative}
+.section-label{font-family:'Orbitron',sans-serif;font-size:12px;color:var(--red);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;color:#fff;margin-bottom:15px}
+.section-sub{color:var(--text-dim);font-size:16px;max-width:600px;margin-bottom:50px}
+.section-sub.center{margin-left:auto;margin-right:auto;text-align:center}
+.text-center{text-align:center}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:120px 20px 80px}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,26,26,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,26,26,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridScroll 20s linear infinite}
+@keyframes gridScroll{0%{transform:perspective(500px) rotateX(60deg) translateY(0)}100%{transform:perspective(500px) rotateX(60deg) translateY(60px)}}
+#particles{position:absolute;inset:0;overflow:hidden;z-index:1}
+.particle{position:absolute;width:2px;height:2px;background:var(--red);border-radius:50%;box-shadow:0 0 6px var(--red);animation:pFloat linear infinite}
+@keyframes pFloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1;transform:translateY(90vh) scale(1)}90%{opacity:1}100%{transform:translateY(-10vh) scale(0);opacity:0}}
+.hero-content{position:relative;z-index:10;text-align:center;max-width:900px}
+
+.cube-scene{perspective:800px;width:200px;height:200px;margin:0 auto 40px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeSpin 8s ease-in-out infinite}
+@keyframes cubeSpin{0%,100%{transform:rotateX(-15deg) rotateY(0deg)}25%{transform:rotateX(-15deg) rotateY(90deg)}50%{transform:rotateX(-15deg) rotateY(180deg)}75%{transform:rotateX(-15deg) rotateY(270deg)}}
+.cube-face{position:absolute;width:200px;height:200px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;border:1px solid rgba(255,255,255,0.1)}
+.cube-face::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.08) 0%,transparent 50%)}
+.cube-face.front{background:linear-gradient(135deg,#990000,#ff1a1a,#990000);transform:translateZ(100px)}
+.cube-face.back{background:linear-gradient(135deg,#770000,#bb0000,#770000);transform:rotateY(180deg) translateZ(100px)}
+.cube-face.right{background:linear-gradient(135deg,#880000,#cc1111,#880000);transform:rotateY(90deg) translateZ(100px)}
+.cube-face.left{background:linear-gradient(135deg,#880000,#cc1111,#880000);transform:rotateY(-90deg) translateZ(100px)}
+.cube-face.top{background:linear-gradient(135deg,#aa0000,#ff2222,#aa0000);transform:rotateX(90deg) translateZ(100px)}
+.cube-face.bottom{background:linear-gradient(135deg,#660000,#990000,#660000);transform:rotateX(-90deg) translateZ(100px)}
+.cube-icon{font-size:60px;opacity:0.4;position:relative;z-index:1}
+.cube-text{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;letter-spacing:4px;position:relative;z-index:1;text-shadow:0 0 20px rgba(255,255,255,0.3)}
+
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(40px,8vw,80px);font-weight:900;letter-spacing:6px;margin-bottom:10px;line-height:1.1}
+.hero-title .red{color:var(--red);text-shadow:0 0 40px rgba(255,26,26,0.5)}
+.hero-title .white{color:#fff}
+.hero-subtitle{font-family:'Rajdhani',sans-serif;font-size:clamp(16px,2.5vw,22px);color:var(--text-dim);letter-spacing:8px;text-transform:uppercase;margin-bottom:30px}
+.hero-ip-box{display:inline-flex;align-items:center;gap:15px;background:rgba(255,26,26,0.1);border:1px solid var(--border);padding:15px 30px;margin-bottom:40px;cursor:pointer;transition:all .3s}
+.hero-ip-box:hover{background:rgba(255,26,26,0.2);border-color:var(--red);box-shadow:0 0 30px rgba(255,26,26,0.2)}
+.hero-ip{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:3px}
+.hero-ip-label{font-size:11px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase}
+.copy-tooltip{font-size:12px;color:var(--red);opacity:0;transition:opacity .3s}
+.hero-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;padding:16px 40px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-decoration:none;border:none;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left .5s}
+.btn-primary:hover::before{left:100%}
+.btn-primary:hover{background:var(--red-glow);box-shadow:0 0 40px rgba(255,26,26,0.5);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:#fff;padding:16px 40px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-decoration:none;border:2px solid var(--border);cursor:pointer;transition:all .3s}
+.btn-secondary:hover{border-color:var(--red);color:var(--red);box-shadow:0 0 20px rgba(255,26,26,0.2)}
+
+/* STATS */
+.stats-section{background:rgba(255,26,26,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1000px;margin:0 auto}
+.stat-card{text-align:center;padding:30px}
+.stat-number{font-family:'Orbitron',sans-serif;font-size:clamp(32px,5vw,48px);font-weight:900;color:var(--red);line-height:1;margin-bottom:8px}
+.stat-label{font-size:13px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase}
+
+/* GAME MODES */
+.modes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.mode-card{background:var(--bg-card);border:1px solid var(--border);padding:30px 20px;text-align:center;transition:all .4s;position:relative;overflow:hidden;cursor:default}
+.mode-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .4s}
+.mode-card:hover::before{transform:scaleX(1)}
+.mode-card:hover{border-color:rgba(255,26,26,0.4);transform:translateY(-5px);box-shadow:0 10px 40px rgba(255,26,26,0.1)}
+.mode-icon{font-size:36px;margin-bottom:12px}
+.mode-name{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:6px}
+.mode-desc{font-size:12px;color:var(--text-dim);line-height:1.5}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1100px;margin:0 auto}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);padding:40px 30px;transition:all .4s;position:relative;overflow:hidden}
+.feature-card::after{content:'';position:absolute;top:0;left:0;width:4px;height:0;background:var(--red);transition:height .4s}
+.feature-card:hover::after{height:100%}
+.feature-card:hover{border-color:rgba(255,26,26,0.3);transform:translateY(-3px)}
+.feature-icon{font-size:40px;margin-bottom:20px}
+.feature-title{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:10px}
+.feature-desc{font-size:14px;color:var(--text-dim);line-height:1.7}
+
+/* HOW TO JOIN */
+.join-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;max-width:1000px;margin:0 auto}
+.join-step{text-align:center;padding:40px 30px;position:relative}
+.step-number{font-family:'Orbitron',sans-serif;font-size:60px;font-weight:900;color:rgba(255,26,26,0.15);line-height:1;margin-bottom:10px}
+.step-title{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:10px}
+.step-desc{font-size:14px;color:var(--text-dim);line-height:1.6}
+.step-ip{display:inline-block;margin-top:10px;background:rgba(255,26,26,0.1);border:1px solid var(--border);padding:8px 20px;font-family:'Orbitron',sans-serif;font-size:14px;color:var(--red);letter-spacing:2px;cursor:pointer;transition:all .3s}
+.step-ip:hover{background:rgba(255,26,26,0.2);border-color:var(--red)}
+
+/* RANKS */
+.ranks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;max-width:1100px;margin:0 auto}
+.rank-card{background:var(--bg-card);border:1px solid var(--border);padding:35px 25px;text-align:center;transition:all .4s;position:relative}
+.rank-card.featured{border-color:var(--red);box-shadow:0 0 30px rgba(255,26,26,0.1)}
+.rank-card.featured::before{content:'MOST POPULAR';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;padding:6px 16px}
+.rank-card:hover{transform:translateY(-5px);box-shadow:0 10px 40px rgba(255,26,26,0.1)}
+.rank-badge{font-size:48px;margin-bottom:15px}
+.rank-name{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:800;color:#fff;letter-spacing:2px;margin-bottom:5px}
+.rank-price{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:900;color:var(--red);margin-bottom:20px}
+.rank-price span{font-size:14px;color:var(--text-dim);font-weight:400}
+.rank-features{list-style:none;text-align:left;margin-bottom:25px}
+.rank-features li{padding:8px 0;font-size:13px;color:var(--text-dim);border-bottom:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;gap:10px}
+.rank-features li::before{content:'+';color:var(--red);font-weight:700;font-size:14px}
+.rank-btn{width:100%;padding:12px;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .3s;border:none}
+.rank-btn.primary{background:var(--red);color:#fff}.rank-btn.primary:hover{background:var(--red-glow)}
+.rank-btn.secondary{background:transparent;color:var(--red);border:1px solid var(--red)}.rank-btn.secondary:hover{background:rgba(255,26,26,0.1)}
+
+/* STAFF */
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:25px;max-width:900px;margin:0 auto}
+.staff-card{text-align:center;padding:30px 15px;transition:all .3s}
+.staff-card:hover{transform:translateY(-5px)}
+.staff-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--red-dark),var(--red));margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:32px;border:2px solid rgba(255,26,26,0.3)}
+.staff-name{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:4px}
+.staff-role{font-size:12px;color:var(--red);letter-spacing:1px;text-transform:uppercase}
+
+/* RULES */
+.rules-list{max-width:800px;margin:0 auto}
+.rule-item{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.03);transition:all .3s}
+.rule-item:hover{padding-left:10px}
+.rule-num{font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:rgba(255,26,26,0.3);min-width:40px}
+.rule-title{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:4px}
+.rule-desc{font-size:13px;color:var(--text-dim);line-height:1.6}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;color:#fff;letter-spacing:1px;transition:color .3s}
+.faq-q:hover{color:var(--red)}
+.faq-q::after{content:'+';font-size:20px;color:var(--red);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;padding:0 0}
+.faq-item.open .faq-a{max-height:200px;padding:0 0 20px}
+.faq-a p{font-size:14px;color:var(--text-dim);line-height:1.7}
+
+/* FOOTER */
+footer{padding:60px 50px 30px;border-top:1px solid var(--border);background:rgba(0,0,0,0.3)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+.footer-brand .nav-logo{font-size:24px;margin-bottom:15px;display:inline-block}
+.footer-brand p{font-size:13px;color:var(--text-dim);line-height:1.7;max-width:300px}
+.footer-col h4{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
+.footer-col a{display:block;font-size:13px;color:var(--text-dim);text-decoration:none;margin-bottom:8px;transition:color .3s}
+.footer-col a:hover{color:var(--red)}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,0.03)}
+.footer-bottom p{font-size:12px;color:var(--text-dim)}
+
+/* SCROLL ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  nav.scrolled{padding:10px 20px}
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(5,5,8,0.98);flex-direction:column;align-items:center;padding:30px;gap:20px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  section{padding:60px 20px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:15px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .hero-title{letter-spacing:3px}
+  .hero-ip-box{padding:12px 20px}
+  .hero-ip{font-size:15px}
+  .modes-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .mode-card{padding:20px 12px}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .modes-grid{grid-template-columns:1fr 1fr}
+  .ranks-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-buttons{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo"><span class="r">RED</span><span class="w">REQUEST</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#modes">Game Modes</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#join">How to Join</a></li>
+    <li><a href="#ranks">Ranks</a></li>
+    <li><a href="#staff">Staff</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#join" class="nav-cta">PLAY NOW</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div id="particles"></div>
+  <div class="hero-content">
+    <div class="cube-scene">
+      <div class="cube">
+        <div class="cube-face front"><span class="cube-text">RED<br>REQUEST</span></div>
+        <div class="cube-face back"><span class="cube-icon">&#9670;</span></div>
+        <div class="cube-face right"><span class="cube-icon">&#9733;</span></div>
+        <div class="cube-face left"><span class="cube-icon">&#9733;</span></div>
+        <div class="cube-face top"><span class="cube-icon">&#9674;</span></div>
+        <div class="cube-face bottom"><span class="cube-text" style="font-size:16px;opacity:0.4">MC</span></div>
+      </div>
+    </div>
+    <h1 class="hero-title"><span class="red">RED</span><span class="white">REQUEST</span></h1>
+    <p class="hero-subtitle">Premium Minecraft Server</p>
+    <div class="hero-ip-box" onclick="copyIP()" title="Click to copy">
+      <div>
+        <div class="hero-ip">PLAY.REDREQUEST.NET</div>
+        <div class="hero-ip-label">Java &amp; Bedrock &bull; Port 19132</div>
+      </div>
+      <span class="copy-tooltip" id="copyTip">Copied!</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="#join" class="btn-primary">START PLAYING</a>
+      <a href="#modes" class="btn-secondary">EXPLORE MODES</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card fade-up">
+      <div class="stat-number" data-target="847">0</div>
+      <div class="stat-label">Players Online</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-number" data-target="45">0</div>
+      <div class="stat-label">Game Modes</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-number">99.9%</div>
+      <div class="stat-label">Uptime</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME MODES -->
+<section id="modes">
+  <div class="text-center">
+    <div class="section-label fade-up">What We Offer</div>
+    <h2 class="section-title fade-up">45+ Game Modes</h2>
+    <p class="section-sub center fade-up">From classic survival to unique custom experiences, there's something for every type of player.</p>
+  </div>
+  <div class="modes-grid">
+    <div class="mode-card fade-up"><div class="mode-icon">&#9876;</div><div class="mode-name">Survival</div><div class="mode-desc">Classic Minecraft survival with custom enchants</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#9881;</div><div class="mode-name">Skyblock</div><div class="mode-desc">Start on an island, build your empire</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#9889;</div><div class="mode-name">Factions</div><div class="mode-desc">Team up, claim land, dominate</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#127918;</div><div class="mode-name">Mini Games</div><div class="mode-desc">BedWars, SkyWars, Duels &amp; more</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128128;</div><div class="mode-name">OP Prison</div><div class="mode-desc">Mine, sell, rank up, prestige</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#127758;</div><div class="mode-name">Towny</div><div class="mode-desc">Build towns, form nations, wage wars</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128163;</div><div class="mode-name">KitPvP</div><div class="mode-desc">Fast-paced PvP with custom kits</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#127968;</div><div class="mode-name">Creative</div><div class="mode-desc">Unlimited blocks, build anything</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128293;</div><div class="mode-name">Hardcore</div><div class="mode-desc">One life, maximum challenge</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#129668;</div><div class="mode-name">Lifesteal</div><div class="mode-desc">Steal hearts from your victims</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128065;</div><div class="mode-name">Hide and Seek</div><div class="mode-desc">Disguise as blocks, hide or seek</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128126;</div><div class="mode-name">Murder Mystery</div><div class="mode-desc">Find the killer before it's too late</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#9883;</div><div class="mode-name">Ore Smashing</div><div class="mode-desc">Break ores, collect coins, upgrade</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128171;</div><div class="mode-name">OP Hunger Games</div><div class="mode-desc">OP kits, custom arenas, last one standing</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#127942;</div><div class="mode-name">One in the Quiver</div><div class="mode-desc">Bow only, one shot, one kill</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#127752;</div><div class="mode-name">Block Hunt</div><div class="mode-desc">Blend into the environment</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#9878;</div><div class="mode-name">Arena</div><div class="mode-desc">1v1 duels, ranked matchmaking</div></div>
+    <div class="mode-card fade-up"><div class="mode-icon">&#128302;</div><div class="mode-name">Enchanted</div><div class="mode-desc">Custom enchants, overpowered gear</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background:rgba(255,26,26,0.02)">
+  <div class="text-center">
+    <div class="section-label fade-up">Why Us</div>
+    <h2 class="section-title fade-up">Built Different</h2>
+    <p class="section-sub center fade-up">We don't just run a server. We craft an experience.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="feature-icon">&#9889;</div>
+      <div class="feature-title">Lightning Performance</div>
+      <div class="feature-desc">Custom-optimized server hardware delivering buttery smooth 20 TPS gameplay with sub-50ms response times.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">&#128737;</div>
+      <div class="feature-title">Anti-Cheat Pro</div>
+      <div class="feature-desc">Multi-layered detection system that catches hackers without false positives. Fair play guaranteed.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">&#128241;</div>
+      <div class="feature-title">Cross-Platform</div>
+      <div class="feature-desc">Java and Bedrock editions fully supported. Play from PC, mobile, console, or tablet.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">&#127968;</div>
+      <div class="feature-title">Custom Plugins</div>
+      <div class="feature-desc">Unique in-house plugins you won't find anywhere else. Custom enchants, commands, and events.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">&#128172;</div>
+      <div class="feature-title">Active Community</div>
+      <div class="feature-desc">Thousands of players, Discord integration, weekly events, and a community that actually cares.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">&#128640;</div>
+      <div class="feature-title">Instant Join</div>
+      <div class="feature-desc">No whitelist, no waiting. Connect and start playing in under 10 seconds.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO JOIN -->
+<section id="join">
+  <div class="text-center">
+    <div class="section-label fade-up">Get Started</div>
+    <h2 class="section-title fade-up">How to Join</h2>
+    <p class="section-sub center fade-up">Three simple steps to start your adventure.</p>
+  </div>
+  <div class="join-steps">
+    <div class="join-step fade-up">
+      <div class="step-number">01</div>
+      <div class="step-title">Open Minecraft</div>
+      <div class="step-desc">Launch Minecraft Java Edition or Bedrock Edition on any device.</div>
+    </div>
+    <div class="join-step fade-up">
+      <div class="step-number">02</div>
+      <div class="step-title">Add Server</div>
+      <div class="step-desc">Click Multiplayer, then Add Server or Direct Connect.</div>
+      <div class="step-ip" onclick="copyIP()">PLAY.REDREQUEST.NET</div>
+    </div>
+    <div class="join-step fade-up">
+      <div class="step-number">03</div>
+      <div class="step-title">Play!</div>
+      <div class="step-desc">Join the server and pick from 45+ game modes instantly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKS -->
+<section id="ranks" style="background:rgba(255,26,26,0.02)">
+  <div class="text-center">
+    <div class="section-label fade-up">Support Us</div>
+    <h2 class="section-title fade-up">Ranks &amp; Perks</h2>
+    <p class="section-sub center fade-up">Get exclusive perks and help keep the server running.</p>
+  </div>
+  <div class="ranks-grid">
+    <div class="rank-card fade-up">
+      <div class="rank-badge">&#9733;</div>
+      <div class="rank-name">VIP</div>
+      <div class="rank-price">$4.99<span>/mo</span></div>
+      <ul class="rank-features">
+        <li>VIP prefix in chat</li>
+        <li>3 home locations</li>
+        <li>VIP kit every 24h</li>
+        <li>Priority queue</li>
+        <li>Colored signs</li>
+      </ul>
+      <button class="rank-btn secondary">Get VIP</button>
+    </div>
+    <div class="rank-card featured fade-up">
+      <div class="rank-badge">&#9830;</div>
+      <div class="rank-name">MVP</div>
+      <div class="rank-price">$9.99<span>/mo</span></div>
+      <ul class="rank-features">
+        <li>Everything in VIP</li>
+        <li>MVP prefix + tag</li>
+        <li>5 home locations</li>
+        <li>MVP kit every 12h</li>
+        <li>Fly in lobby</li>
+        <li>Particle effects</li>
+      </ul>
+      <button class="rank-btn primary">Get MVP</button>
+    </div>
+    <div class="rank-card fade-up">
+      <div class="rank-badge">&#9812;</div>
+      <div class="rank-name">LEGEND</div>
+      <div class="rank-price">$19.99<span>/mo</span></div>
+      <ul class="rank-features">
+        <li>Everything in MVP</li>
+        <li>Legend prefix + tag</li>
+        <li>10 home locations</li>
+        <li>Legend kit every 6h</li>
+        <li>Custom join message</li>
+        <li>Particle trail</li>
+      </ul>
+      <button class="rank-btn secondary">Get Legend</button>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff">
+  <div class="text-center">
+    <div class="section-label fade-up">The Team</div>
+    <h2 class="section-title fade-up">Meet Our Staff</h2>
+    <p class="section-sub center fade-up">The people keeping RedRequest running 24/7.</p>
+  </div>
+  <div class="staff-grid">
+    <div class="staff-card fade-up">
+      <div class="staff-avatar">&#128081;</div>
+      <div class="staff-name">Owner</div>
+      <div class="staff-role">Founder &amp; CEO</div>
+    </div>
+    <div class="staff-card fade-up">
+      <div class="staff-avatar">&#9878;</div>
+      <div class="staff-name">Admin</div>
+      <div class="staff-role">Server Admin</div>
+    </div>
+    <div class="staff-card fade-up">
+      <div class="staff-avatar">&#128737;</div>
+      <div class="staff-name">Dev</div>
+      <div class="staff-role">Plugin Developer</div>
+    </div>
+    <div class="staff-card fade-up">
+      <div class="staff-avatar">&#128110;</div>
+      <div class="staff-name">Moderator</div>
+      <div class="staff-role">Head Mod</div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section style="background:rgba(255,26,26,0.02)">
+  <div class="text-center">
+    <div class="section-label fade-up">Play Fair</div>
+    <h2 class="section-title fade-up">Server Rules</h2>
+    <p class="section-sub center fade-up">Keep it fun for everyone.</p>
+  </div>
+  <div class="rules-list">
+    <div class="rule-item fade-up"><div class="rule-num">01</div><div><div class="rule-title">No Hacking</div><div class="rule-desc">Mods, cheats, exploits, or any unfair advantage tools are strictly banned.</div></div></div>
+    <div class="rule-item fade-up"><div class="rule-num">02</div><div><div class="rule-title">No Griefing</div><div class="rule-desc">Don't destroy or steal from other players' builds or property.</div></div></div>
+    <div class="rule-item fade-up"><div class="rule-num">03</div><div><div class="rule-title">Be Respectful</div><div class="rule-desc">No toxicity, hate speech, harassment, or excessive toxicity in chat.</div></div></div>
+    <div class="rule-item fade-up"><div class="rule-num">04</div><div><div class="rule-title">No Scamming</div><div class="rule-desc">All trades must be fair and honored. Scamming results in a permanent ban.</div></div></div>
+    <div class="rule-item fade-up"><div class="rule-num">05</div><div><div class="rule-title">No Spam</div><div class="rule-desc">Don't flood chat with repetitive messages, links, or advertisements.</div></div></div>
+    <div class="rule-item fade-up"><div class="rule-num">06</div><div><div class="rule-title">Listen to Staff</div><div class="rule-desc">Staff decisions are final. Appeal bans through Discord if needed.</div></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="text-center">
+    <div class="section-label fade-up">Got Questions</div>
+    <h2 class="section-title fade-up">FAQ</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item fade-up">
+      <div class="faq-q">What version of Minecraft do I need?</div>
+      <div class="faq-a"><p>We support Java Edition 1.8 - 1.21+ and Bedrock Edition. Any recent version will work perfectly.</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-q">Is the server really free to play?</div>
+      <div class="faq-a"><p>Yes! All 45+ game modes are completely free. Ranks are optional and support server costs.</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-q">Can I play on mobile/console?</div>
+      <div class="faq-a"><p>Absolutely. Our Bedrock support means you can play from any device including phones, tablets, and consoles.</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-q">How do I report a hacker?</div>
+      <div class="faq-a"><p>Use /report in-game or open a ticket in our Discord server with evidence (screenshots or video).</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-q">Do you have Discord integration?</div>
+      <div class="faq-a"><p>Yes! Our in-game chat connects directly to Discord. Talk to players even when you're not in-game.</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-q">How do I get unbanned?</div>
+      <div class="faq-a"><p>Join our Discord and open a ban appeal ticket. Our team reviews all appeals within 24 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo"><span class="r">RED</span><span class="w">REQUEST</span></a>
+      <p>Premium Minecraft server with 45+ game modes. Java &amp; Bedrock. Play anywhere, anytime.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Play</h4>
+      <a href="#join">How to Join</a>
+      <a href="#modes">Game Modes</a>
+      <a href="#features">Features</a>
+      <a href="#ranks">Ranks</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="#">Discord</a>
+      <a href="#">Forums</a>
+      <a href="#">Wiki</a>
+      <a href="#">Vote</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">DMCA</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 RedRequest. Not affiliated with Mojang AB.</p>
+  </div>
+</footer>
+
+<script>
+// Particles
+const pc=document.getElementById('particles');
+for(let i=0;i<80;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(4+Math.random()*8)+'s';p.style.animationDelay=Math.random()*5+'s';pc.appendChild(p)}
+
+// Nav scroll
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+
+// Hamburger
+const ham=document.getElementById('hamburger');
+const nl=document.getElementById('navLinks');
+ham.addEventListener('click',()=>{nl.classList.toggle('open')});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+
+// Counter animation
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');const nums=e.target.querySelectorAll('.stat-number[data-target]');nums.forEach(n=>{const target=parseInt(n.dataset.target);let current=0;const inc=target/60;const timer=setInterval(()=>{current+=inc;if(current>=target){current=target;clearInterval(timer)}n.textContent=Math.floor(current)},25)});observer.unobserve(e.target)}})},{threshold:0.2});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// Copy IP
+function copyIP(){navigator.clipboard.writeText('play.redrequest.net').then(()=>{const t=document.getElementById('copyTip');t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2000)})}
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const item=q.parentElement;const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open')})});
+
+// Active nav link
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)current=s.id});document.querySelectorAll('.nav-links a').forEach(a=>{a.style.color='';if(a.getAttribute('href')==='#'+current)a.style.color='#ff1a1a'})});
+</script>
+</body>
+</html>
